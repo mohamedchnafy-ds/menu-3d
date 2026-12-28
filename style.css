@@ -31,8 +31,6 @@ p{margin:0}
 .plat img{position:absolute;right:-13%;top:50%;width:min(68%,340px);height:auto;translate:0 -50%;transition:scale .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .plat .mots{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:47%;height:100%;padding:20px 0 18px 20px}
 .plat h3{font-size:clamp(20px,5.6vw,24px);line-height:1.12}
-.groupe{padding:4px 20px 10px;font-size:18px;font-weight:650;color:var(--doux)}
-.grille+.groupe{padding-top:18px}
 .plat .bas{display:grid;gap:4px;justify-items:start}
 .en3d{font-size:14px;font-weight:650;line-height:1;padding:5px 9px;border-radius:12px;background:var(--encre-plat);color:var(--nappe)}
 .plat .prix{font-size:19px;font-weight:600}
@@ -46,6 +44,20 @@ p{margin:0}
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;background:var(--b-fond,var(--encre));color:var(--b-encre,var(--fond));font-weight:650;font-size:17px}
 .bouton:active{scale:.98}
 .bouton svg{width:24px;height:24px;flex:none}
+
+/* La carte : tuiles en damier */
+.grille:not(.vedette){grid-template-columns:repeat(2,minmax(0,1fr))}
+.grille:not(.vedette) .plat{--nappe:var(--n1);height:auto;aspect-ratio:1/1.12;display:grid;grid-template-rows:minmax(0,1fr) auto;background-size:0}
+.grille:not(.vedette) .plat:nth-child(4n+2),.grille:not(.vedette) .plat:nth-child(4n+3){--nappe:var(--n2)}
+.grille:not(.vedette) .plat img{position:static;translate:none;width:100%;height:100%;object-fit:contain;padding:12px 8px 0}
+.grille:not(.vedette) .mots{grid-row:2;width:auto;height:auto;padding:8px 14px 14px;gap:6px;justify-content:start}
+.grille:not(.vedette) .plat h3{font-size:clamp(15px,4.3vw,19px);line-height:1.18;overflow-wrap:break-word}
+.grille:not(.vedette) .bas{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grille:not(.vedette) .prix{font-size:17px}
+.grille:not(.vedette) .plat:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1.08}
+.grille:not(.vedette) .plat:disabled:nth-child(n):nth-child(n){aspect-ratio:auto;min-height:104px;cursor:default}.plat:disabled:active img{scale:none}
+.volets{margin:0 20px 16px;width:max-content;--nappe:var(--fond);--encre-plat:var(--encre)}
+.volets button{height:44px;padding:0 22px}
 
 /* Fiche d'un plat */
 .vue{position:fixed;inset:0;z-index:10;overflow:hidden}
@@ -120,15 +132,16 @@ dialog .rond{--nappe:transparent;margin-right:-10px}
 
 @media(min-width:900px){
  .tete{padding:56px max(40px,calc(50vw - 600px)) 44px;background-position:right max(60px,calc(50vw - 560px)) top}
- .grille .plat:last-child:nth-child(odd){grid-column:1/-1}
  .rubriques{padding-inline:max(26px,calc(50vw - 614px))}
  .rubrique>h2{font-size:34px;padding:48px max(40px,calc(50vw - 600px)) 20px}
- .groupe{padding-inline:max(40px,calc(50vw - 600px));font-size:20px}
- .grille{grid-template-columns:1fr 1fr}
+ .grille:not(.vedette){grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:max(0px,calc(50vw - 640px))}
+ .grille:not(.vedette) .plat:nth-child(n){--nappe:var(--n1)}
+ .grille:not(.vedette) .plat:is(:nth-child(8n+2),:nth-child(8n+4),:nth-child(8n+5),:nth-child(8n+7)){--nappe:var(--n2)}
+ .grille:not(.vedette) .plat:last-child:nth-child(odd){grid-column:auto;aspect-ratio:1/1.12}
+ .volets{margin-left:max(40px,calc(50vw - 600px))}
  .plat{height:clamp(320px,30vw,420px);background-position:right 9vw top}
  .plat img{width:min(66%,540px);right:-5%}
  .plat .mots{width:44%;padding:34px 0 32px max(34px,calc(50vw - 600px))}
- .grille .plat:nth-child(even) .mots{padding-left:34px}
  .plat h3{font-size:29px}.plat .prix{font-size:22px}
  .pied{padding-inline:max(40px,calc(50vw - 600px))}
  .fiche{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(340px,1fr)}

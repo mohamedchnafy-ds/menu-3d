@@ -1,11 +1,12 @@
-import { carte as toute, restaurant } from './carte.js';
+import { carte, restaurant, allergenes } from './carte.js';
 
 const $ = (id) => document.getElementById(id);
-const carte = toute.filter((r) => r.plats.length);
-const plats = carte.flatMap((r) => r.plats);
+// Un plat s'ouvre s'il a une vraie photo ou un modèle 3D ; sinon sa tuile affiche seulement le nom et le prix.
+for (const r of carte) r.plats.forEach((p) => { p.r = r; p.encre ??= r.encre; p.nappe ??= r.nappes[0]; p.texte ??= p.groupe ? `${r.nom}, ${p.groupe === 'Menu' ? 'en menu' : 'seul'}` : ''; });
+const plats = carte.flatMap((r) => r.plats).filter((p) => p.photo || p.modele);
 const euros = (n) => n == null ? '' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
 const fichier = (id, fin) => new URL(`plats/${id}${fin}`, document.baseURI).href;
-const image = (p) => fichier(p.photo ? `photo-${p.id}` : p.id, '.webp');
+const image = (p) => fichier(p.photo ? `photo-${p.id}` : p.modele, '.webp');
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Le menu ---------- */
@@ -18,24 +19,29 @@ for (const r of carte) {
   s.className = 'rubrique'; s.id = r.id;
   const h = document.createElement('h2'); h.textContent = r.nom;
   s.append(h);
-  const groupes = new Set(r.plats.map((p) => p.groupe)), sous = groupes.size > 1; let g, groupe;
+  r.nappes?.forEach((n, i) => s.style.setProperty(`--n${i + 1}`, n));
+  const groupes = [...new Set(r.plats.map((p) => p.groupe))], grilles = {};
+  if (groupes.length > 1) {
+    const c = document.createElement('div'); c.className = 'choix volets'; c.role = 'group'; c.ariaLabel = r.nom;
+    for (const n of groupes) { const b = document.createElement('button'); b.textContent = n; b.dataset.volet = n; b.onclick = () => r.volet(n); c.append(b); }
+    s.append(c);
+    r.volet = (n) => { for (const b of c.children) b.ariaPressed = b.dataset.volet === n; for (const k of groupes) grilles[k].hidden = k !== n; };
+  }
+  for (const n of groupes) { const g = grilles[n] = document.createElement('div'); g.className = r.vedette ? 'grille vedette' : 'grille'; s.append(g); }
   for (const p of r.plats) {
-    if (!g || (sous && p.groupe !== groupe)) {
-      groupe = p.groupe;
-      if (sous && groupe) { const t = document.createElement('p'); t.className = 'groupe'; t.textContent = groupe; s.append(t); }
-      g = document.createElement('div'); g.className = 'grille'; s.append(g);
-    }
-    const b = document.createElement('button');
-    b.className = 'plat liteaux'; b.dataset.plat = p.id;
-    b.style.setProperty('--nappe', p.nappe); b.style.setProperty('--encre-plat', p.encre);
-    b.innerHTML = '<img alt="" width="1000" height="800"><span class="mots"><h3></h3><span class="bas"><span class="en3d" hidden>En 3D</span><span class="prix"></span></span></span>';
-    b.querySelector('img').src = image(p); b.querySelector('img').loading = 'lazy';
-    b.querySelector('.en3d').hidden = !!p.sans3d;
+    const b = document.createElement('button'), ouvrable = plats.includes(p);
+    b.className = 'plat liteaux'; b.dataset.plat = p.id; b.disabled = !ouvrable;
+    if (r.vedette) b.style.setProperty('--nappe', p.nappe);
+    b.style.setProperty('--encre-plat', p.encre);
+    b.innerHTML = '<img alt="" width="750" height="600" loading="lazy"><span class="mots"><h3></h3><span class="bas"><span class="prix"></span><span class="en3d">3D</span></span></span>';
+    ouvrable ? b.querySelector('img').src = image(p) : b.querySelector('img').remove();
     b.querySelector('h3').textContent = p.nom;
     b.querySelector('.prix').textContent = euros(p.prix);
+    b.querySelector('.en3d').hidden = !p.modele;
     b.onclick = () => ouvrir(p, b);
-    g.append(b);
+    grilles[p.groupe].append(b);
   }
+  r.volet?.(groupes[0]);
   $('carte').append(s);
 }
 nav.addEventListener('click', (e) => {
@@ -70,7 +76,7 @@ async function montrer(scene, mode) {
   try {
     const s = await lancerStudio();
     if (n !== demande) return;
-    await s.poser(scene, mode, p, fichier(p.id, '.json'), (f) => { if (jauge && n === demande) jauge.style.width = `${4 + f * 96}%`; });
+    await s.poser(scene, mode, p, fichier(p.modele, '.json'), (f) => { if (jauge && n === demande) jauge.style.width = `${4 + f * 96}%`; });
     if (n === demande) scene.classList.add('prete');
   } catch (e) {
     console.error(e);
@@ -88,8 +94,9 @@ function remplir() {
   $('f-nom').textContent = $('t-nom').textContent = plat.nom;
   $('f-prix').textContent = euros(plat.prix); $('f-texte').textContent = plat.texte;
   $('f-taille').textContent = plat.taille ?? ''; $('f-taille').hidden = $('d-taille').hidden = !plat.taille;
-  $('actions').hidden = !!plat.sans3d; $('bientot').hidden = !plat.sans3d; $('choix').hidden = !plat.photo || !!plat.sans3d;
-  $('f-allergenes').textContent = plat.allergenes;
+  $('actions').hidden = !plat.modele; $('bientot').hidden = !!plat.modele; $('choix').hidden = !plat.photo || !plat.modele;
+  $('f-texte').hidden = !plat.texte; if (plat.groupe) plat.r.volet?.(plat.groupe);
+  $('f-allergenes').textContent = allergenes;
 }
 // La vraie photo d'abord quand elle existe ; sinon le plat en 3D.
 function afficher(mode = plat.photo ? 'photo' : '3d') {
@@ -115,7 +122,7 @@ function fermer() {
   studio?.then((s) => s.pause()); declencheur?.focus({ preventScroll: false });
 }
 function changer(pas) {
-  const liste = $('table').hidden ? plats : plats.filter((p) => !p.sans3d);
+  const liste = $('table').hidden ? plats : plats.filter((p) => p.modele);
   plat = liste[(liste.indexOf(plat) + pas + liste.length) % liste.length];
   declencheur = document.querySelector(`[data-plat="${plat.id}"]`);
   remplir(); adresse(`#plat-${plat.id}`);
@@ -141,10 +148,10 @@ $('voir-photo').hidden = !ra;
 $('voir').onclick = () => {
   if (ra === 'ios') {
     const a = document.createElement('a');
-    a.rel = 'ar'; a.href = `${fichier(plat.id, '.usdz')}#allowsContentScaling=0`;
+    a.rel = 'ar'; a.href = `${fichier(plat.modele, '.usdz')}#allowsContentScaling=0`;
     a.append(document.createElement('img')); a.click();
   } else if (ra === 'android') {
-    const q = new URLSearchParams({ file: fichier(plat.id, '.glb'), mode: 'ar_preferred', title: plat.nom, resizable: 'false' });
+    const q = new URLSearchParams({ file: fichier(plat.modele, '.glb'), mode: 'ar_preferred', title: plat.nom, resizable: 'false' });
     location.href = `intent://arvr.google.com/scene-viewer/1.2?${q}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(location.href)};end;`;
   } else ouvrirTable();
 };
