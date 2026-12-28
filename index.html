@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,"><title>O’Braiise, le menu en 3D</title>
-<meta name="claude:search" content="Menu interactif du restaurant O’Braiise. On parcourt huit plats sur des bandes de couleurs vives, on touche un plat pour le faire tourner en 3D, puis on le voit sur sa table, avec la caméra du téléphone ou sur une photo. Autres noms : carte en réalité augmentée, menu QR code, menu 3D.">
+<link rel="icon" href="data:,"><title>O’Braiisé, le menu en 3D</title>
+<meta name="claude:search" content="Menu interactif du restaurant O’Braiisé. On parcourt les plats sur des bandes de couleurs vives, on touche un plat pour le faire tourner en 3D, puis on le voit sur sa table, avec la caméra du téléphone ou sur une photo. Autres noms : carte en réalité augmentée, menu QR code, menu 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <body>
 <div id="menu">
   <header class="tete liteaux">
-    <h1 id="nom">O’Braiise</h1>
+    <h1 id="nom">O’Braiisé</h1>
     <p>Touchez un plat, voyez-le en 3D et <span style="white-space:nowrap">posez-le</span> sur votre table.</p>
   </header>
   <nav class="rubriques" aria-label="Rubriques"></nav>
@@ -33,6 +33,7 @@
   </div>
   <div class="barre">
     <button class="rond mot" id="retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Menu</button>
+    <div class="choix" id="choix" role="group" aria-label="Affichage du plat" hidden><button data-mode="photo">Photo</button><button data-mode="3d">3D</button></div>
     <div class="duo">
       <button class="rond" data-pas="-1" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="rond" data-pas="1" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -41,8 +42,9 @@
   <div class="details">
     <div class="titre"><h2 id="f-nom"></h2><span id="f-prix"></span></div>
     <p id="f-texte"></p>
-    <dl><dt>Taille estimée</dt><dd id="f-taille"></dd><dt>Allergènes</dt><dd id="f-allergenes"></dd></dl>
-    <div class="actions">
+    <dl><dt id="d-taille">Taille estimée</dt><dd id="f-taille"></dd><dt>Allergènes</dt><dd id="f-allergenes"></dd></dl>
+    <p class="bientot" id="bientot" hidden>La 3D de ce plat n’est pas encore disponible.</p>
+    <div class="actions" id="actions">
       <button class="bouton" id="voir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6 14c0-3 2.7-5 6-5s6 2 6 5zM5 14h14M12 9V7.5"/></svg>Voir sur la table</button>
       <button class="lien" id="voir-photo" hidden>Essayer sur une photo de ma table</button>
     </div>

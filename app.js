@@ -4,6 +4,7 @@ const $ = (id) => document.getElementById(id);
 const plats = carte.flatMap((r) => r.plats);
 const euros = (n) => n == null ? '' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
 const fichier = (id, fin) => new URL(`plats/${id}${fin}`, document.baseURI).href;
+const image = (p) => fichier(p.photo ? `photo-${p.id}` : p.id, '.webp');
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Le menu ---------- */
@@ -20,8 +21,9 @@ for (const r of carte) {
     const b = document.createElement('button');
     b.className = 'plat liteaux'; b.dataset.plat = p.id;
     b.style.setProperty('--nappe', p.nappe); b.style.setProperty('--encre-plat', p.encre);
-    b.innerHTML = '<img alt="" width="1000" height="800"><span class="mots"><h3></h3><span class="prix"></span></span>';
-    b.querySelector('img').src = fichier(p.id, '.webp');
+    b.innerHTML = '<img alt="" width="1000" height="800"><span class="mots"><h3></h3><span class="bas"><span class="en3d" hidden>En 3D</span><span class="prix"></span></span></span>';
+    b.querySelector('img').src = image(p); b.querySelector('img').loading = 'lazy';
+    b.querySelector('.en3d').hidden = !!p.sans3d;
     b.querySelector('h3').textContent = p.nom;
     b.querySelector('.prix').textContent = euros(p.prix);
     b.onclick = () => ouvrir(p, b);
@@ -71,11 +73,21 @@ function remplir() {
   const f = $('fiche');
   $('table').style.setProperty('--nappe', plat.nappe);
   f.style.setProperty('--nappe', plat.nappe); f.style.setProperty('--encre-plat', plat.encre);
-  $('f-image').src = fichier(plat.id, '.webp'); $('f-image').alt = plat.nom;
+  $('f-image').src = image(plat); $('f-image').alt = plat.nom;
   $('f-nom').textContent = $('t-nom').textContent = plat.nom;
   $('f-prix').textContent = euros(plat.prix); $('f-texte').textContent = plat.texte;
-  $('f-taille').textContent = plat.taille; $('f-allergenes').textContent = plat.allergenes;
+  $('f-taille').textContent = plat.taille ?? ''; $('f-taille').hidden = $('d-taille').hidden = !plat.taille;
+  $('actions').hidden = !!plat.sans3d; $('bientot').hidden = !plat.sans3d; $('choix').hidden = !plat.photo || !!plat.sans3d;
+  $('f-allergenes').textContent = plat.allergenes;
 }
+// La vraie photo d'abord quand elle existe ; sinon le plat en 3D.
+function afficher(mode = plat.photo ? 'photo' : '3d') {
+  for (const b of $('choix').children) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+  $('scene-fiche').classList.toggle('photo', mode === 'photo');
+  if (mode === '3d') return montrer($('scene-fiche'), 'fiche');
+  demande++; $('scene-fiche').classList.remove('prete', 'touchee'); studio?.then((s) => s.pause());
+}
+$('choix').onclick = (e) => { const m = e.target.closest('[data-mode]')?.dataset.mode; if (m) afficher(m); };
 const adresse = (h) => { try { history.replaceState(null, '', h || '#menu'); } catch { /* adresse figée : sans effet sur le menu */ } };
 
 function ouvrir(p, bouton) {
@@ -84,7 +96,7 @@ function ouvrir(p, bouton) {
   f.hidden = false; document.body.classList.add('bloque'); $('menu').inert = true;
   f.style.setProperty('--h', `${Math.max(0, r.top)}px`); f.style.setProperty('--b', `${Math.max(0, innerHeight - r.bottom)}px`);
   f.classList.add('ouvre'); f.focus({ preventScroll: true });
-  adresse(`#plat-${p.id}`); montrer($('scene-fiche'), 'fiche');
+  adresse(`#plat-${p.id}`); afficher();
 }
 function fermer() {
   demande++; $('fiche').hidden = true; $('fiche').classList.remove('ouvre'); $('menu').inert = false;
@@ -92,10 +104,11 @@ function fermer() {
   studio?.then((s) => s.pause()); declencheur?.focus({ preventScroll: false });
 }
 function changer(pas) {
-  plat = plats[(plats.indexOf(plat) + pas + plats.length) % plats.length];
+  const liste = $('table').hidden ? plats : plats.filter((p) => !p.sans3d);
+  plat = liste[(liste.indexOf(plat) + pas + liste.length) % liste.length];
   declencheur = document.querySelector(`[data-plat="${plat.id}"]`);
   remplir(); adresse(`#plat-${plat.id}`);
-  $('table').hidden ? montrer($('scene-fiche'), 'fiche') : montrer($('scene-table'), 'table');
+  $('table').hidden ? afficher() : montrer($('scene-table'), 'table');
 }
 $('retour').onclick = fermer;
 document.querySelectorAll('[data-pas]').forEach((b) => (b.onclick = () => changer(+b.dataset.pas)));
@@ -131,7 +144,7 @@ function ouvrirTable() {
   montrer($('scene-table'), 'table');
 }
 function quitterTable() {
-  $('table').hidden = true; $('fiche').inert = false; montrer($('scene-fiche'), 'fiche'); $('voir').focus();
+  $('table').hidden = true; $('fiche').inert = false; afficher('3d'); $('voir').focus();
 }
 $('retour-fiche').onclick = quitterTable;
 $('fichier').onchange = (e) => {

@@ -31,6 +31,8 @@ p{margin:0}
 .plat img{position:absolute;right:-13%;top:50%;width:min(68%,340px);height:auto;translate:0 -50%;transition:scale .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .plat .mots{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:47%;height:100%;padding:20px 0 18px 20px}
 .plat h3{font-size:clamp(20px,5.6vw,24px);line-height:1.12}
+.plat .bas{display:grid;gap:4px;justify-items:start}
+.en3d{font-size:14px;font-weight:650;line-height:1;padding:5px 9px;border-radius:12px;background:var(--encre-plat);color:var(--nappe)}
 .plat .prix{font-size:19px;font-weight:600}
 @media(hover:hover){.plat:hover img{scale:1.05}}
 .plat:active img{scale:.97}
@@ -64,6 +66,12 @@ p{margin:0}
 .rond{display:grid;place-items:center;height:46px;min-width:46px;border-radius:23px;background:color-mix(in srgb,var(--nappe) 72%,transparent);color:inherit}
 .rond svg{width:24px;height:24px}
 .rond.mot{grid-auto-flow:column;gap:4px;padding:0 16px 0 10px;font-weight:600}
+.scene.photo{cursor:default;touch-action:auto}.scene.photo canvas,.scene.photo .charge,.scene.photo .indice{display:none}
+.scene.photo .image{padding:62px 14px 8px}
+.choix{display:flex;align-self:start;padding:4px;border-radius:23px;background:color-mix(in srgb,var(--encre-plat) 16%,var(--nappe))}
+.choix button{height:38px;padding:0 13px;border-radius:19px;font-weight:600}
+.choix [aria-pressed=true]{background:var(--encre-plat);color:var(--nappe)}
+.bientot{font-size:15px;margin-top:6px}
 .duo{display:flex;gap:6px}
 .details{padding:6px 20px 18px;display:grid;gap:10px}
 .titre{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
@@ -110,7 +118,7 @@ dialog .rond{--nappe:transparent;margin-right:-10px}
 
 @media(min-width:900px){
  .tete{padding:56px max(40px,calc(50vw - 600px)) 44px;background-position:right max(60px,calc(50vw - 560px)) top}
- .grille .plat:only-child{grid-column:1/-1}
+ .grille .plat:last-child:nth-child(odd){grid-column:1/-1}
  .rubriques{padding-inline:max(26px,calc(50vw - 614px))}
  .rubrique>h2{font-size:34px;padding:48px max(40px,calc(50vw - 600px)) 20px}
  .grille{grid-template-columns:1fr 1fr}
