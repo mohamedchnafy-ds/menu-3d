@@ -11,7 +11,7 @@ export const carte = [
     { id: 'nouilles', nom: 'Nouilles sautées', prix: null, modele: 'nouilles', nappe: '#14524f', encre: '#ffeeb8', texte: 'Nouilles sautées à la viande et aux petits légumes.', taille: 'Assiette de 22 cm', vue: { d: .56, y: .035, a: 40 } },
   ] },
   { id: 'r-o-braise', nom: "O’Braise", nappes: ['#c3151d', '#a80f17'], encre: '#fff0dc', plats: [
-    { id: 'o-braise-poulet-entier', nom: "Poulet entier", prix: 9, photo: true },
+    { id: 'o-braise-poulet-entier', nom: "Poulet entier", prix: 9, photo: true, modele: 'poulet-entier', taille: 'Environ 24 cm de long', vue: { d: .66, y: .055, a: 27 } },
     { id: 'o-braise-demi-poulet', nom: "Demi poulet", prix: 5, photo: true },
     { id: 'o-braise-cuisse-de-poulet', nom: "Cuisse de poulet", prix: 2.5, photo: true },
     { id: 'o-braise-pilon-de-poulet', nom: "Pilon de poulet", prix: 1, photo: true },

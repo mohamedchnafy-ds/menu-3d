@@ -1,4 +1,4 @@
-import { carte, restaurant, allergenes } from './carte.js?v=20261228b';
+import { carte, restaurant, allergenes } from './carte.js?v=20261228c';
 
 const $ = (id) => document.getElementById(id);
 // Un plat s'ouvre s'il a une vraie photo ou un modèle 3D ; sinon sa tuile affiche seulement le nom et le prix.
@@ -64,7 +64,7 @@ addEventListener('scroll', suivreRubrique, { passive: true }); suivreRubrique();
 /* ---------- La 3D ---------- */
 // Chargée à la première ouverture d'un plat : le menu reste instantané.
 let studio;
-const lancerStudio = () => (studio ??= import('./studio.js?v=20261228b').then((m) => m.creerStudio({ calme })).catch((e) => { studio = null; throw e; }));
+const lancerStudio = () => (studio ??= import('./studio.js?v=20261228c').then((m) => m.creerStudio({ calme })).catch((e) => { studio = null; throw e; }));
 
 let lienPhoto = null, plat = null, declencheur = null, demande = 0;
 
