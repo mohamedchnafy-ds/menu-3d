@@ -2,8 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,"><title>Menu 3D du restaurant</title>
-<meta name="claude:search" content="Menu de restaurant interactif en français. On parcourt six plats sur des bandes colorées comme des nappes, on touche un plat pour le faire tourner en 3D, puis on le voit sur sa table, avec la caméra du téléphone ou sur une photo. Autres noms : carte en réalité augmentée, menu QR code, menu 3D.">
+<link rel="icon" href="data:,"><title>O’Braiise, le menu en 3D</title>
+<meta name="claude:search" content="Maquette de menu interactif pour le restaurant O’Braiise. On parcourt huit plats sur des bandes de couleurs vives, on touche un plat pour le faire tourner en 3D, puis on le voit sur sa table, avec la caméra du téléphone ou sur une photo. Autres noms : carte en réalité augmentée, menu QR code, menu 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="style.css">
@@ -12,15 +12,17 @@
 <body>
 <div id="menu">
   <header class="tete liteaux">
-    <h1 id="nom">La Table</h1>
-    <p>Touchez un plat pour le voir en 3D, puis posez-le sur votre table avant de commander.</p>
+    <h1 id="nom">O’Braiise</h1>
+    <p>Touchez un plat, voyez-le en 3D et <span style="white-space:nowrap">posez-le</span> sur votre table.</p>
+    <p class="maquette">Maquette de démonstration</p>
   </header>
   <nav class="rubriques" aria-label="Rubriques"></nav>
   <main id="carte"></main>
   <footer class="pied">
     <h2>Vous testez ce menu ?</h2>
-    <p>Dites ce qui vous plaît et ce qu’il faut changer. Le nom, les plats, les prix et les allergènes affichés ici sont des exemples.</p>
+    <p>Dites ce qui vous plaît et ce qu’il faut changer. Cette page est une maquette, pas le site officiel. Les plats en 3D sont des illustrations et les prix, relevés sur Uber Eats, restent à vérifier.</p>
     <button class="bouton" data-avis>Donner mon avis</button>
+    <p>Pour commander : <a href="https://www.obraise30.fr/index.php">obraise30.fr</a> ou 07 73 35 11 28.</p>
   </footer>
 </div>
 
@@ -40,7 +42,7 @@
   <div class="details">
     <div class="titre"><h2 id="f-nom"></h2><span id="f-prix"></span></div>
     <p id="f-texte"></p>
-    <dl><dt>Taille réelle</dt><dd id="f-taille"></dd><dt>Allergènes</dt><dd id="f-allergenes"></dd></dl>
+    <dl><dt>Taille estimée</dt><dd id="f-taille"></dd><dt>Allergènes</dt><dd id="f-allergenes"></dd></dl>
     <div class="actions">
       <button class="bouton" id="voir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6 14c0-3 2.7-5 6-5s6 2 6 5zM5 14h14M12 9V7.5"/></svg>Voir sur la table</button>
       <button class="lien" id="voir-photo" hidden>Essayer sur une photo de ma table</button>

@@ -29,7 +29,7 @@ export function creerStudio({ calme }) {
   const pm = new THREE.PMREMGenerator(rendu);
   scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .95; pm.dispose();
   const soleil = new THREE.DirectionalLight(0xfff1de, 2.5);
-  soleil.position.set(-.26, .8, -.2); soleil.castShadow = true;
+  soleil.position.set(-.28, .8, .16); soleil.castShadow = true;
   soleil.shadow.mapSize.set(1024, 1024); soleil.shadow.radius = 11; soleil.shadow.blurSamples = 20; soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .0012;
   Object.assign(soleil.shadow.camera, { left: -.26, right: .26, top: .26, bottom: -.26, near: .2, far: 1.8 });
   const sol = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: .4 }));
@@ -44,7 +44,7 @@ export function creerStudio({ calme }) {
     suivis.set(url, avance);
     if (!cache.has(url)) {
       const c = lire(url, (n) => suivis.get(url)?.(1 - Math.exp(-n / 1.2e6))).then((glb) => chargeur.parseAsync(glb, url.replace(/[^/]*$/, ''))).then((g) => {
-        g.scene.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; for (const t of ['map', 'normalMap']) if (m.material[t]) m.material[t].anisotropy = 4; } });
+        g.scene.traverse((m) => { if (m.isMesh) { m.castShadow = true; for (const t of ['map', 'normalMap']) if (m.material[t]) m.material[t].anisotropy = 4; } });
         return g.scene;
       });
       c.catch(() => cache.delete(url)); cache.set(url, c);
@@ -69,7 +69,7 @@ export function creerStudio({ calme }) {
       camera.position.set(0, d * Math.sin(e), d * Math.cos(e)); camera.lookAt(0, 0, 0);
       porte.rotation.y = table.tour; porte.position.set(table.x, 0, table.z);
     }
-    soleil.position.set(porte.position.x - .26, .8, porte.position.z - .2); soleil.target.position.copy(porte.position);
+    soleil.position.set(porte.position.x - .26, .8, porte.position.z + .16); soleil.target.position.copy(porte.position);
     camera.updateProjectionMatrix();
   }
   function taille() {

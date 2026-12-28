@@ -1,4 +1,4 @@
-# Menu 3D
+# O’Braiise, menu 3D (maquette)
 
 Menu de restaurant à ouvrir sur téléphone : on touche un plat, on le fait tourner en 3D, puis « Voir sur la table » le pose devant soi avec la caméra.
 

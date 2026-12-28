@@ -1,30 +1,34 @@
-// La carte. Pour changer un nom, un prix ou une description, il suffit de modifier ce fichier.
+// La carte d'O'Braiise. Pour changer un nom, un prix ou une description, il suffit de modifier ce fichier.
 // « id » correspond aux fichiers plats/<id>.webp (image), <id>.json et <id>-0.webp… (3D à l'écran), <id>.glb (Android), <id>.usdz (iPhone).
-export const restaurant = { nom: 'La Table' };
+// Prix relevés sur Uber Eats : à vérifier. Allergènes : à remplir par le restaurant.
+export const restaurant = { nom: 'O’Braiise' };
 
+const allergenes = 'demandez en caisse';
 export const carte = [
-  { id: 'entrees', nom: 'Entrées', plats: [
-    { id: 'burrata', nom: 'Burrata, tomates anciennes', prix: 14, nappe: '#f7c5d1', encre: '#4a0f23',
-      texte: 'Burrata crémeuse posée sur des tomates de trois couleurs, pesto de basilic et pignons.',
-      allergenes: 'lait', taille: 'Assiette de 27 cm', vue: { d: .56, y: .025, a: 38 } },
-    { id: 'veloute', nom: 'Velouté de potiron', prix: 10, nappe: '#2446a6', encre: '#fff5e4',
-      texte: 'Potiron rôti et crème, croûtons dorés au beurre, graines de courge et ciboulette.',
-      allergenes: 'lait, gluten', taille: 'Bol de 20 cm', vue: { d: .46, y: .03, a: 46 } },
+  { id: 'braise', nom: 'Poulet braisé', plats: [
+    { id: 'poulet', nom: 'Riz + Poulet', prix: 9.9, nappe: '#f2641a', encre: '#260c02',
+      texte: 'Poulet braisé, marqué au gril, avec son riz et sa sauce.', allergenes, taille: 'Assiette de 28 cm', vue: { d: .6, y: .025, a: 36 } },
+    { id: 'crousty', nom: 'Tasty crousty', prix: 13.9, nappe: '#ffc42e', encre: '#341800',
+      texte: 'Morceaux de poulet croustillants sur un lit de riz, sauces et oignons frits.', allergenes, taille: 'Bol de 18 cm', vue: { d: .46, y: .055, a: 40 } },
   ]},
-  { id: 'plats', nom: 'Plats', plats: [
-    { id: 'burger', nom: 'Burger de la maison, frites', prix: 18, nappe: '#a3d3ef', encre: '#0d2e49',
-      texte: 'Bœuf haché du jour, cheddar fondu, tomate, oignon rouge, salade et pain au sésame.',
-      allergenes: 'gluten, lait, œuf, sésame, moutarde', taille: 'Assiette de 29 cm', vue: { d: .62, y: .04, a: 27 } },
-    { id: 'pizza', nom: 'Pizza margherita', prix: 13, nappe: '#0c5847', encre: '#fff3dc',
-      texte: 'Sauce tomate mijotée, mozzarella, basilic frais et un filet d’huile d’olive.',
-      allergenes: 'gluten, lait', taille: 'Pizza de 29 cm, planche de 33 cm', vue: { d: .66, y: .015, a: 48 } },
+  { id: 'tacos-kebab', nom: 'Tacos, kebab', plats: [
+    { id: 'tacos', nom: 'Tacos taille M', prix: 9.99, nappe: '#8fd6d0', encre: '#0b2f31',
+      texte: 'Galette grillée, viande, frites et sauce fromagère.', allergenes, taille: 'Tacos de 15 cm', vue: { d: .54, y: .025, a: 34 } },
+    { id: 'kebab', nom: 'Kebab pain spécial', prix: 7.99, nappe: '#3a211a', encre: '#ffe6c8',
+      texte: 'Viande de kebab, salade, tomates et oignons dans un pain rond.', allergenes, taille: 'Pain de 15 cm', vue: { d: .53, y: .035, a: 26 } },
+  ]},
+  { id: 'box', nom: 'Box', plats: [
+    { id: 'box', nom: 'Box 1', prix: 13.99, nappe: '#c3151d', encre: '#fff0dc',
+      texte: '1 double cheese, 1 burger chicken et une petite portion de frites cheddar bacon.', allergenes, taille: 'Boîte de 25 cm', vue: { d: .64, y: .03, a: 42 } },
+  ]},
+  { id: 'tex-mex', nom: 'Tex-mex', plats: [
+    { id: 'tenders', nom: 'Tenders', prix: 7.99, nappe: '#ffb3b5', encre: '#480914',
+      texte: 'Filets de poulet panés et croustillants, avec leurs sauces.', allergenes, taille: 'Barquette de 21 cm', vue: { d: .52, y: .025, a: 40 } },
+    { id: 'frites', nom: 'Frites cheddar bacon', prix: 4.5, nappe: '#7a1023', encre: '#ffe8c6',
+      texte: 'Frites dorées, cheddar fondu et éclats de bacon.', allergenes, taille: 'Barquette de 19 cm', vue: { d: .48, y: .03, a: 38 } },
   ]},
   { id: 'desserts', nom: 'Desserts', plats: [
-    { id: 'tartelette', nom: 'Tartelette citron meringuée', prix: 9, nappe: '#c9b6f3', encre: '#2b1958',
-      texte: 'Pâte sablée, crème de citron et meringue passée au chalumeau.',
-      allergenes: 'gluten, œuf, lait', taille: 'Tartelette de 10 cm', vue: { d: .46, y: .03, a: 30 } },
-    { id: 'creme', nom: 'Crème brûlée, framboises', prix: 8, nappe: '#b01442', encre: '#fff0e2',
-      texte: 'Crème à la vanille, sucre caramélisé à la commande et framboises fraîches.',
-      allergenes: 'lait, œuf', taille: 'Ramequin de 13 cm', vue: { d: .45, y: .025, a: 42 } },
+    { id: 'tiramisu', nom: 'Tiramisu', prix: 4.5, nappe: '#e0bd90', encre: '#2c1507',
+      texte: 'Crème onctueuse, biscuit au café et cacao.', allergenes, taille: 'Pot de 10 cm', vue: { d: .38, y: .046, a: 24 } },
   ]},
 ];

@@ -1,6 +1,6 @@
-@font-face{font-family:"Young Serif";src:url(polices/young-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Dela Gothic One";src:url(polices/dela-gothic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(polices/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{color-scheme:light dark;--fond:light-dark(#fff,#12172b);--encre:light-dark(#17204a,#f3f1fb);--doux:light-dark(#525a7d,#b9bedb);--trait:light-dark(#2446a6,#6f8fef);--serif:"Young Serif",Georgia,serif;--sans:"Figtree",system-ui,sans-serif}
+:root{color-scheme:light dark;--fond:light-dark(#fff,#1a0f0c);--encre:light-dark(#2a130c,#fff0dc);--doux:light-dark(#6f4d40,#d9b9a4);--trait:light-dark(#c3151d,#ff8a4a);--serif:"Dela Gothic One",Impact,sans-serif;--sans:"Figtree",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:60px;-webkit-text-size-adjust:100%}
@@ -13,31 +13,32 @@ p{margin:0}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 [hidden]{display:none!important}
 
-/* Les liteaux du torchon : un trait large entre deux traits fins */
-.liteaux{--c:var(--trait);background-image:linear-gradient(90deg,transparent 0 6px,var(--c) 6px 8px,transparent 8px 15px,var(--c) 15px 35px,transparent 35px 42px,var(--c) 42px 44px,transparent 44px);background-repeat:no-repeat;background-size:50px 100%}
+/* Les marques du gril : cinq barres */
+.liteaux{--c:var(--trait);background-image:linear-gradient(90deg,var(--c) 0 10px,transparent 10px 26px,var(--c) 26px 36px,transparent 36px 52px,var(--c) 52px 62px,transparent 62px 78px,var(--c) 78px 88px,transparent 88px 104px,var(--c) 104px 114px,transparent 114px);background-repeat:no-repeat;background-size:114px 100%}
 
-.tete{padding:24px 20px 18px;background-position:right 22px top}
-.tete h1{font-size:clamp(44px,13vw,72px)}
-.tete p{margin-top:12px;max-width:21em;padding-right:12px;color:var(--doux);font-size:17px}
+.tete{--c:#d93a2a;background-color:#c3151d;color:#fff0dc;padding:28px 20px 24px;background-position:right 22px top}
+.tete h1{font-size:clamp(42px,12.5vw,76px)}
+.tete p{margin-top:12px;max-width:15.5em;font-size:17px;font-weight:600}
+.tete .maquette{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:14px;background:#ffc42e;color:#341800;font-size:14px}
 
-.rubriques{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px 12px;background:var(--fond)}
-.rubriques a{display:grid;place-items:center;height:44px;padding:0 14px;border-radius:22px;text-decoration:none;font-weight:600;color:var(--doux)}
+.rubriques{overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px 12px;background:var(--fond)}
+.rubriques a{flex:none;display:grid;place-items:center;height:44px;padding:0 14px;border-radius:22px;text-decoration:none;font-weight:600;color:var(--doux)}
 .rubriques a[aria-current]{background:var(--encre);color:var(--fond)}
 
-.rubrique>h2{font-size:30px;padding:26px 20px 14px}
+.rubrique>h2{font-size:26px;padding:26px 20px 14px}
 .rubrique:first-child>h2{padding-top:14px}
 .grille{display:grid}
-.plat{--c:color-mix(in oklab,var(--nappe),#fff 24%);position:relative;display:block;width:100%;height:clamp(196px,54vw,250px);overflow:hidden;text-align:left;background-color:var(--nappe);color:var(--encre-plat);background-position:right 24vw top}
+.plat{--c:color-mix(in oklab,var(--nappe),#fff 24%);position:relative;display:block;width:100%;height:clamp(196px,54vw,250px);overflow:hidden;text-align:left;background-color:var(--nappe);color:var(--encre-plat);background-position:right 14vw top}
 .plat img{position:absolute;right:-13%;top:50%;width:min(68%,340px);height:auto;translate:0 -50%;transition:scale .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .plat .mots{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:47%;height:100%;padding:20px 0 18px 20px}
-.plat h3{font-size:clamp(21px,6vw,26px)}
+.plat h3{font-size:clamp(20px,5.6vw,24px);line-height:1.12}
 .plat .prix{font-size:19px;font-weight:600}
 @media(hover:hover){.plat:hover img{scale:1.05}}
 .plat:active img{scale:.97}
 .plat:focus-visible{outline-offset:-6px}
 
 .pied{padding:40px 20px 48px;display:grid;gap:14px;justify-items:start}
-.pied h2{font-size:26px}
+.pied h2{font-size:23px}
 .pied p{color:var(--doux);max-width:34em}
 .bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:27px;background:var(--b-fond,var(--encre));color:var(--b-encre,var(--fond));font-weight:650;font-size:17px}
 .bouton:active{scale:.98}
@@ -48,7 +49,7 @@ p{margin:0}
 .fiche{background-color:var(--nappe);color:var(--encre-plat);--c:color-mix(in oklab,var(--nappe),#fff 24%);display:grid;grid-template-rows:minmax(0,1fr) auto;transition:background-color .35s}
 .fiche.ouvre{animation:ouvre .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes ouvre{from{clip-path:inset(var(--h) 0 var(--b) 0)}to{clip-path:inset(0)}}
-.fiche .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 6px,var(--c) 6px 8px,transparent 8px 15px,var(--c) 15px 35px,transparent 35px 42px,var(--c) 42px 44px,transparent 44px) no-repeat right 24vw top/50px 100%;mask:linear-gradient(#000 78%,transparent)}
+.fiche .scene::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c) 0 10px,transparent 10px 26px,var(--c) 26px 36px,transparent 36px 52px,var(--c) 52px 62px,transparent 62px 78px,var(--c) 78px 88px,transparent 88px 104px,var(--c) 104px 114px,transparent 114px) no-repeat right 16vw top/114px 100%;mask:linear-gradient(#000 78%,transparent)}
 .scene{position:relative;touch-action:none;cursor:grab}
 .scene:active{cursor:grabbing}
 .scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -67,7 +68,7 @@ p{margin:0}
 .duo{display:flex;gap:6px}
 .details{padding:6px 20px 18px;display:grid;gap:10px}
 .titre{display:flex;justify-content:space-between;align-items:baseline;gap:18px}
-.titre h2{font-size:clamp(27px,7.6vw,38px)}
+.titre h2{font-size:clamp(24px,6.6vw,34px)}
 .titre span{flex:none;font-size:23px;font-weight:600;white-space:nowrap}
 .details dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-size:15px}
 .details dt{font-weight:650}.details dd{margin:0}
@@ -95,7 +96,7 @@ dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:9
 dialog::backdrop{background:rgb(10 12 28/.55)}
 dialog form{padding:22px 20px 24px;display:grid;gap:16px}
 dialog header{display:flex;justify-content:space-between;align-items:center}
-dialog h2{font-size:28px}
+dialog h2{font-size:24px}
 fieldset{border:0;margin:0;padding:0}
 legend,.champ{font-weight:650;padding:0}
 .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
@@ -110,22 +111,24 @@ dialog .rond{--nappe:transparent;margin-right:-10px}
 
 @media(min-width:900px){
  .tete{padding:56px max(40px,calc(50vw - 600px)) 44px;background-position:right max(60px,calc(50vw - 560px)) top}
+ .grille .plat:only-child{grid-column:1/-1}
  .rubriques{padding-inline:max(26px,calc(50vw - 614px))}
- .rubrique>h2{font-size:40px;padding:48px max(40px,calc(50vw - 600px)) 20px}
+ .rubrique>h2{font-size:34px;padding:48px max(40px,calc(50vw - 600px)) 20px}
  .grille{grid-template-columns:1fr 1fr}
  .plat{height:clamp(320px,30vw,420px);background-position:right 9vw top}
  .plat img{width:min(66%,540px);right:-5%}
  .plat .mots{width:44%;padding:34px 0 32px max(34px,calc(50vw - 600px))}
  .grille .plat:nth-child(even) .mots{padding-left:34px}
- .plat h3{font-size:34px}.plat .prix{font-size:22px}
+ .plat h3{font-size:29px}.plat .prix{font-size:22px}
  .pied{padding-inline:max(40px,calc(50vw - 600px))}
  .fiche{grid-template:minmax(0,1fr)/minmax(0,1.5fr) minmax(340px,1fr)}
  .fiche .scene::before{background-position:right 12vw top;mask:none}
  .details{align-content:center;padding:40px 6vw 40px 20px;gap:20px;font-size:18px}
- .titre{display:grid;gap:12px}.titre h2{font-size:48px}
+ .titre{display:grid;gap:12px}.titre h2{font-size:42px}
  .actions{justify-items:start}.actions .bouton{width:auto}
  .commandes{padding-inline:max(16px,calc(50vw - 320px))}
  dialog{margin:auto;width:520px;border-radius:22px}
 }
 @media(max-height:620px) and (max-width:899px){.details dl{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pied a{font-weight:650;text-underline-offset:4px}
