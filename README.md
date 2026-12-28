@@ -7,3 +7,5 @@ Menu de restaurant à ouvrir sur téléphone : on touche un plat, on le fait tou
 - `app.js` : le menu et l'ouverture de la caméra. `studio.js` : l'affichage 3D (three.js, dans `vendor/`).
 
 Aucune étape de compilation : les fichiers sont servis tels quels par GitHub Pages.
+
+Après chaque modification, changer le numéro `?v=` dans `index.html` et `app.js` : sinon les téléphones peuvent garder l’ancienne version une dizaine de minutes.
