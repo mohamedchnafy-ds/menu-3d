@@ -5,6 +5,11 @@ export const restaurant = { nom: 'O’Braiise' };
 
 const allergenes = 'demandez en caisse';
 export const carte = [
+  { id: 'essai', nom: 'Nouveau', plats: [
+    // Plat reconstruit en 3D à partir d'une vraie vidéo. Nom, prix et taille à confirmer (prix: null = non affiché).
+    { id: 'nouilles', nom: 'Nouilles sautées', prix: null, nappe: '#14524f', encre: '#ffeeb8',
+      texte: 'Nouilles sautées à la viande et aux petits légumes.', allergenes, taille: 'Assiette de 22 cm', vue: { d: .56, y: .035, a: 40 } },
+  ]},
   { id: 'braise', nom: 'Poulet braisé', plats: [
     { id: 'poulet', nom: 'Riz + Poulet', prix: 9.9, nappe: '#f2641a', encre: '#260c02',
       texte: 'Poulet braisé, marqué au gril, avec son riz et sa sauce.', allergenes, taille: 'Assiette de 28 cm', vue: { d: .6, y: .025, a: 36 } },

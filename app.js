@@ -2,7 +2,7 @@ import { carte, restaurant } from './carte.js';
 
 const $ = (id) => document.getElementById(id);
 const plats = carte.flatMap((r) => r.plats);
-const euros = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
+const euros = (n) => n == null ? '' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
 const fichier = (id, fin) => new URL(`plats/${id}${fin}`, document.baseURI).href;
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
