@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,"><title>Menu 3D du restaurant</title>
+<meta name="claude:search" content="Menu de restaurant interactif en français. On parcourt six plats sur des bandes colorées comme des nappes, on touche un plat pour le faire tourner en 3D, puis on le voit sur sa table, avec la caméra du téléphone ou sur une photo. Autres noms : carte en réalité augmentée, menu QR code, menu 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<div id="menu">
+  <header class="tete liteaux">
+    <h1 id="nom">La Table</h1>
+    <p>Touchez un plat pour le voir en 3D, puis posez-le sur votre table avant de commander.</p>
+  </header>
+  <nav class="rubriques" aria-label="Rubriques"></nav>
+  <main id="carte"></main>
+  <footer class="pied">
+    <h2>Vous testez ce menu ?</h2>
+    <p>Dites ce qui vous plaît et ce qu’il faut changer. Le nom, les plats, les prix et les allergènes affichés ici sont des exemples.</p>
+    <button class="bouton" data-avis>Donner mon avis</button>
+  </footer>
+</div>
+
+<section class="vue fiche" id="fiche" aria-labelledby="f-nom" tabindex="-1" hidden>
+  <div class="scene" id="scene-fiche">
+    <img class="image" id="f-image" alt="">
+    <div class="charge" role="progressbar" aria-label="Chargement du plat en 3D"><i></i></div>
+    <p class="indice">Faites glisser pour tourner le plat</p>
+  </div>
+  <div class="barre">
+    <button class="rond mot" id="retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Menu</button>
+    <div class="duo">
+      <button class="rond" data-pas="-1" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rond" data-pas="1" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="details">
+    <div class="titre"><h2 id="f-nom"></h2><span id="f-prix"></span></div>
+    <p id="f-texte"></p>
+    <dl><dt>Taille réelle</dt><dd id="f-taille"></dd><dt>Allergènes</dt><dd id="f-allergenes"></dd></dl>
+    <div class="actions">
+      <button class="bouton" id="voir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M6 14c0-3 2.7-5 6-5s6 2 6 5zM5 14h14M12 9V7.5"/></svg>Voir sur la table</button>
+      <button class="lien" id="voir-photo" hidden>Essayer sur une photo de ma table</button>
+    </div>
+  </div>
+</section>
+
+<section class="vue table" id="table" aria-label="Le plat sur la table" tabindex="-1" hidden>
+  <img class="fondphoto" id="photo" alt="" hidden>
+  <div class="scene" id="scene-table"></div>
+  <div class="barre">
+    <button class="rond mot" id="retour-fiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="t-nom"></span></button>
+    <div class="duo">
+      <button class="rond" data-pas="-1" aria-label="Plat précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rond" data-pas="1" aria-label="Plat suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="commandes">
+    <p class="aide" id="aide">Prenez votre table en photo pour y poser le plat.</p>
+    <div class="regles">
+      <label>Taille<input type="range" id="r-taille" min="0.5" max="2" step="0.01" value="1"></label>
+      <label>Inclinaison<input type="range" id="r-angle" min="12" max="85" step="1" value="36"></label>
+      <button class="rond" id="tourner" aria-label="Tourner le plat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
+    </div>
+    <label class="bouton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="t-photo">Prendre ma table en photo</span><input type="file" accept="image/*" id="fichier" aria-label="Prendre ou choisir une photo de ma table"></label>
+  </div>
+</section>
+
+<dialog id="avis" aria-labelledby="a-titre">
+  <form method="dialog">
+    <header><h2 id="a-titre">Votre avis</h2><button class="rond" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <fieldset><legend>Le menu vous plaît ?</legend><div class="notes" id="a-note"></div></fieldset>
+    <label class="champ">Ce que vous garderiez<textarea id="a-plus"></textarea></label>
+    <label class="champ">Ce qu’il faut changer<textarea id="a-moins"></textarea></label>
+    <button class="bouton" type="button" id="a-envoyer">Copier mon avis</button>
+    <p id="etat-avis" role="status">Collez-le ensuite dans un message, WhatsApp ou SMS.</p>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
