@@ -19,7 +19,6 @@ p{margin:0}
 .tete{--c:#d93a2a;background-color:#c3151d;color:#fff0dc;padding:28px 20px 24px;background-position:right 22px top}
 .tete h1{font-size:clamp(42px,12.5vw,76px)}
 .tete p{margin-top:12px;max-width:15.5em;font-size:17px;font-weight:600}
-.tete .maquette{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:14px;background:#ffc42e;color:#341800;font-size:14px}
 
 .rubriques{overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px 12px;background:var(--fond)}
 .rubriques a{flex:none;display:grid;place-items:center;height:44px;padding:0 14px;border-radius:22px;text-decoration:none;font-weight:600;color:var(--doux)}
