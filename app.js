@@ -1,6 +1,7 @@
-import { carte, restaurant } from './carte.js';
+import { carte as toute, restaurant } from './carte.js';
 
 const $ = (id) => document.getElementById(id);
+const carte = toute.filter((r) => r.plats.length);
 const plats = carte.flatMap((r) => r.plats);
 const euros = (n) => n == null ? '' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: n % 1 ? 2 : 0 });
 const fichier = (id, fin) => new URL(`plats/${id}${fin}`, document.baseURI).href;
@@ -16,8 +17,14 @@ for (const r of carte) {
   const s = document.createElement('section');
   s.className = 'rubrique'; s.id = r.id;
   const h = document.createElement('h2'); h.textContent = r.nom;
-  const g = document.createElement('div'); g.className = 'grille';
+  s.append(h);
+  const groupes = new Set(r.plats.map((p) => p.groupe)), sous = groupes.size > 1; let g, groupe;
   for (const p of r.plats) {
+    if (!g || (sous && p.groupe !== groupe)) {
+      groupe = p.groupe;
+      if (sous && groupe) { const t = document.createElement('p'); t.className = 'groupe'; t.textContent = groupe; s.append(t); }
+      g = document.createElement('div'); g.className = 'grille'; s.append(g);
+    }
     const b = document.createElement('button');
     b.className = 'plat liteaux'; b.dataset.plat = p.id;
     b.style.setProperty('--nappe', p.nappe); b.style.setProperty('--encre-plat', p.encre);
@@ -29,18 +36,22 @@ for (const r of carte) {
     b.onclick = () => ouvrir(p, b);
     g.append(b);
   }
-  s.append(h, g); $('carte').append(s);
+  $('carte').append(s);
 }
 nav.addEventListener('click', (e) => {
   const a = e.target.closest('a'); if (!a) return;
   e.preventDefault();
   $(a.hash.slice(1)).scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
 });
+let vue;
 const suivreRubrique = () => {
   const y = 140; let actif = carte[0].id;
   for (const r of carte) if ($(r.id).getBoundingClientRect().top < y) actif = r.id;
   if (innerHeight + scrollY > document.documentElement.scrollHeight - 4 && scrollY > 0) actif = carte.at(-1).id;
   for (const a of nav.children) a.hash === `#${actif}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  if (vue === actif) return;
+  vue = actif; const a = nav.querySelector('[aria-current]');
+  nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
 };
 addEventListener('scroll', suivreRubrique, { passive: true }); suivreRubrique();
 

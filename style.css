@@ -31,6 +31,8 @@ p{margin:0}
 .plat img{position:absolute;right:-13%;top:50%;width:min(68%,340px);height:auto;translate:0 -50%;transition:scale .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .plat .mots{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:47%;height:100%;padding:20px 0 18px 20px}
 .plat h3{font-size:clamp(20px,5.6vw,24px);line-height:1.12}
+.groupe{padding:4px 20px 10px;font-size:18px;font-weight:650;color:var(--doux)}
+.grille+.groupe{padding-top:18px}
 .plat .bas{display:grid;gap:4px;justify-items:start}
 .en3d{font-size:14px;font-weight:650;line-height:1;padding:5px 9px;border-radius:12px;background:var(--encre-plat);color:var(--nappe)}
 .plat .prix{font-size:19px;font-weight:600}
@@ -121,6 +123,7 @@ dialog .rond{--nappe:transparent;margin-right:-10px}
  .grille .plat:last-child:nth-child(odd){grid-column:1/-1}
  .rubriques{padding-inline:max(26px,calc(50vw - 614px))}
  .rubrique>h2{font-size:34px;padding:48px max(40px,calc(50vw - 600px)) 20px}
+ .groupe{padding-inline:max(40px,calc(50vw - 600px));font-size:20px}
  .grille{grid-template-columns:1fr 1fr}
  .plat{height:clamp(320px,30vw,420px);background-position:right 9vw top}
  .plat img{width:min(66%,540px);right:-5%}
